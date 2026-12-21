@@ -76,8 +76,8 @@ Interpretation: the uniform instance is never strictly guaranteed-volume feasibl
 
 At t = 1 the same pattern holds (recovered 674.6 throughout; bound 69,389.9 → 699.2 vs LP 687.1). The dual bound tightens by ~57× while the sequential recovered score does not move (12.4% loss at t = 50); this supports the claim that the residual loss is in primal recovery, not subgradient convergence. At 3000 rounds the dual bound still sits 4.7% above the optimum, so convergence alone has not closed it.
 
-### CG at t = 49 (uniform, fresh run, R rounds): recovered score
-JOA = 1170.11. CG recovered: R=1 1153.90 (−1.38%), R=5 1154.27 (−1.35%), R=10 1154.47 (−1.33%). Note: the CG master objective returned by the current implementation is not a valid upper bound (values below the recovered score), so only recovered scores are reported; a valid dual/master-bound ladder for CG remains to be instrumented.
+### CG at t = 50 (uniform, fresh run, R rounds): recovered score and restricted-master bound
+JOA = 1170.11. CG recovered: R=1 1153.90 (−1.38%), R=5 1154.27 (−1.35%), R=10 1154.47 (−1.33%), R=30 1165.84 (−0.37%). The restricted master is a lower bound that rises with R (591.22, 960.34, 1124.46, 1167.56) and is reported alongside the recovered score in S10. The t = 50 label follows the iteration index it = 49, the same convention as S9 and Table VII.
 
 ## S5. Synthetic forecast-noise sensitivity (uniform, m = 100, t = 49; cell-wise multiplicative noise U[1−δ,1+δ], seeds 101/202; SP/EP re-solved on noisy Q)
 
@@ -148,12 +148,15 @@ LR rows: eight-layout average (same basis as Table VII); CG rows: uniform layout
 
 Reading: the protocol ordering (price < whole-day best < sequential; pattern+raw < slot+raw < slot+dual) holds at every ramp point; the absolute loss peaks mid-ramp (t = 41–45) when capacity has been released enough that poor recovery leaves more value on the table, then declines at the saturated end. Table VII's t = 49 snapshot sits near that peak, not at a special worst case. LR sequential at t = 49 = 12.54 (Table VII prints 12.6) and whole-day best = 3.90 (prints 3.9), confirming the probe reproduces the table to rounding. Note CG uniform vs 8-layout t = 49 differences of up to 0.75 pt mean the CG rows are a single-layout ramp, not an 8-layout average.
 
-## S10. CG restricted-master objective vs recovered score (t = 49 uniform, R = 1,5,10)
+## S10. CG restricted-master LP bound vs recovered score (t = 50 uniform, R = 1, 5, 10, 30)
 
-| R | Restricted-master objective | Recovered score | Gap to JOA |
-|---:|---:|---:|---:|
-| 1 | 591.22 | 1153.90 | 1.38% |
-| 5 | 960.34 | 1154.27 | 1.35% |
-| 10 | 1124.46 | 1154.47 | 1.33% |
+The assignment polytope is integral (Proposition 1), so the full master LP equals the integer optimum JOA = 1170.11. This is the certified upper bound and is common to all stopping points. The restricted master solved after R pricing rounds is a **lower** bound that rises toward JOA. Reporting both at each stopping point separates the finite-pool loss from the primal-recovery loss, as requested in the audit checklist. The t = 50 label follows the iteration index it = 49, the same convention as S9 and Table VII.
 
-JOA exact optimum (and full-master value) = 1170.11. The restricted-master objective is a **lower** bound that rises with R; it is not an upper bound, so it is not the "best bound" in the duality-gap sense. The only certified upper bound here is the full LP/JOA value 1170.11, common to all R. A valid CG upper bound (Lagrangian/dual heuristic over the master with all columns priced) would need extra instrumentation; reported recovered scores are feasible and are what S9 compares.
+| R | Restricted-master LP bound (lower) | Bound gap to JOA | Recovered σ | Recovery gap to JOA |
+|---:|---:|---:|---:|---:|
+| 1 | 591.22 | 49.47% | 1153.90 | 1.38% |
+| 5 | 960.34 | 17.93% | 1154.27 | 1.35% |
+| 10 | 1124.46 | 3.90% | 1154.47 | 1.33% |
+| 30 | 1167.56 | 0.22% | 1165.84 | 0.37% |
+
+The two gap columns isolate three loss sources. The bound gap, JOA minus the restricted-master bound, is the finite-pool loss from columns not yet generated. It falls from 49.47% at R = 1 to 3.90% at R = 10 and 0.22% at R = 30. The recovery gap, JOA minus the recovered σ, adds the highest-weight-column selection loss and the greedy-repair loss. It stays at 1.33–1.38% for R = 1–10 and drops to 0.37% at R = 30, so a larger priced pool improves primal recovery as well as the bound. Recovered scores are feasible placements and are the values compared across protocols in S9.
