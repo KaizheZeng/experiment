@@ -76,6 +76,10 @@ python verify.py --m 100 --family gamma --it 49 --methods jom flow
 - Table VI loss column is the fourteen-point time-averaged gap to JOA (`985.44`). Its CG and
   LR timings are the three-repeat medians at t=25 from S8; the JOA/LP/flow rows come from
   the repeated benchmark.
+- S12 holds out 30% of the Tenrec user-item rows in five stratified splits (seed 2026–2030),
+  fits MinMax/entropy/TOPSIS on the training rows only, and scores plans on the held-out
+  tensor: mean Q_train/Q_test Spearman 0.993; fixed-plan losses stay within 0.54 points of
+  training losses and the architecture order holds 5/5.
 - `SUPPLEMENTARY.md` is the v10.2 supplementary material (S1–S10) corresponding to the
   manuscript.
 
@@ -103,6 +107,7 @@ data/
   servers_summary/global_summary.csv    play ratios of the ten base servers
   topsis_scores/scores_pivot_table_fed.csv   entropy-weight + TOPSIS scores
   processed/processed_data_{1..10}.csv      server-level six-indicator tables (for Fig. 7 variants)
+data_heldout/                       Q_train/Q_test_s{2026..2030}.csv + q_correlation.csv (S12)
 src/
   scale_common.py                   instance construction, capacity/volume law, Lk, La
   scale_solvers.py                  JOA, JOA-flow (OR-Tools), CG, LR and greedy fill
@@ -127,6 +132,8 @@ src/
   _seeds10_mincap_20261227.py       Table VIII additional five seeds (7777–12121)
   _tab8_10seed_20261227.py          combine five + five seeds into the ten-seed table
   _ldraw_mincap_20261227.py         budget-vector L draws 101–505 (min-cap chain)
+  _heldout_buildQ_20261228.py       five 70/30 interaction splits -> Q_train/Q_test (needs data/split_data)
+  _heldout_mincap_20261228.py       held-out fixed-plan/oracle experiments (S12)
   _fig7_mincap_20261227.py          Fig. 7 score-construction SP/EP under min-cap
   exp_Q_sensitivity_20261207.py     score-construction variants (base/random/reversed/equal/click/read/like)
 results/
@@ -136,6 +143,7 @@ results/
   exactflow_mincap_20261227/all_configs.csv   full grid behind Fig. 4 and Table VIII
   seeds10_20261227/                  new_seeds.csv, table8_10seed.csv, table8_instances_10seed.csv
   ldraw_20261227/                    all_configs.csv, summary_ldraw.csv, summary.txt (2A)
+  heldout_20261228/                  all_configs.csv, summary_heldout.csv (S12)
   multiseed/all_configs.csv         five seeds × eight layouts, JOA/CG (JOM, CG rows)
   multiseed_lr3k/all_configs.csv    LR 3000 with paired recovery
   exp_Q_sensitivity/                base sensitivity/cglr data for Fig. 7
@@ -173,6 +181,8 @@ Uniform m=100, seed 2222, 14 ramp points, trapezoid mean (`985.5635` JOA):
   SP 914.51 (7.25%), EP 914.69 (7.23%); further details in `results/seeds10_20261227/table8_10seed.csv`.
 - Budget-vector draws (S11): across five new L draws the order is unchanged; losses range
   CG 2.08–2.17%, LR 0.65–0.74%, SP 6.20–6.75%, EP 6.05–6.61%.
+- Held-out interaction splits (S12): mean Spearman 0.993; fixed-plan losses 2.21–2.65% (CG),
+  0.69–0.74% (LR), 6.92–8.11% (SP), 6.87–8.08% (EP); order holds 5/5.
 - Fig. 7 SP/EP min-cap range: 6.7–9.1% (SP 6.73–9.11, EP 6.26–8.87).
 
 ---
