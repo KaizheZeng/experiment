@@ -38,7 +38,7 @@ Interpretation: fixing counts only (leaving server choice and cells to exact flo
 | B: θ = 1.5, pass JOA optimal totals z*[j,k] to 8 independent slot solvers | 999.313573 | 999.313573 | 0.0 |
 | A: θ = 1 exact quota partition (largest remainder on the same Ad weights, Σk Lk[j,k] = L[j] exactly), joint vs 8 independent slot solvers | 951.590231 | 951.590231 | 1.1e-13 |
 
-Caveat: the code's ordinary θ = 1 rounded quotas (`round(L[j]·w_jk)`, clipped) satisfy Σk Lk[j,k] = L[j] for only **39 of 182** categories (total quota 1507 vs ΣL 1611), so an exact-partition construction (as in Definition 7's largest-remainder reading) is required to test the redundancy claim. This is why Corollary 1(b) states the identity as a premise. In 10.2 Corollary 1(b) is further generalized to the effective caps u(j,k) = min{q(j,k), a(j,k)}, with a(j,k) the number of servers of positive capacity in slot k; exact integer apportionment is the special case q = Lk.
+Caveat: the code's ordinary θ = 1 rounded quotas (`round(L[j]·w_jk)`, clipped) satisfy Σk Lk[j,k] = L[j] for only **39 of 182** categories (total quota 1507 vs ΣL 1611), so an exact-partition construction (as in Definition 7's largest-remainder reading) is required to test the redundancy claim. This is why Corollary 1(b) states the identity as a premise. In 10.2 Proposition 2 gives the effective-cap condition u(j,k) = min{q(j,k), a(j,k)}, with a(j,k) the number of servers of positive capacity in slot k; exact integer apportionment is the special case q = Lk. Corollary 2 bounds the loss when quotas are tightened.
 
 ## S3. No-bypass guaranteed-volume admission test across the 14 ramp points (uniform, m = 100)
 
