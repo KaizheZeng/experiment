@@ -1,0 +1,36 @@
+=== uniform m=100 min-cap chain (14-point trapezoid) ===
+joa            985.5635
+sp_rule        858.3528
+sp_qfill       861.0193
+sp_qflow       870.9038
+sp_cflow       919.1246
+ep_rule        835.4346
+ep_qfill       838.8811
+ep_qflow       848.1524
+ep_cflow       920.1713
+t50 alloc joa        1603  fulfillment 100.0%
+t50 alloc sp_rule    1435  fulfillment 89.5%
+t50 alloc sp_qfill   1435  fulfillment 89.5%
+t50 alloc sp_qflow   1435  fulfillment 89.5%
+t50 alloc sp_cflow   1592  fulfillment 99.3%
+t50 alloc ep_rule    1329  fulfillment 82.9%
+t50 alloc ep_qfill   1329  fulfillment 82.9%
+t50 alloc ep_qflow   1329  fulfillment 82.9%
+t50 alloc ep_cflow   1589  fulfillment 99.1%
+
+=== Table III / IV ladder (loss vs JOA = 985.5635) ===
+SP rule 858.35 (loss 12.91%) | qfill 861.02 (+2.67) | qflow 870.90 (loss 11.63%, gain 9.88) | cflow 919.12 (loss 6.74%, gain 60.77)
+   commit 114.66 (11.63%) exec 12.55 (1.27%) total 127.21 | shares 90.13% / 9.87%
+   volume/quality split: sum dsig 1592.83, vol 1196.47 (75.1%), qual 396.36
+EP rule 835.43 (loss 15.23%) | qfill 838.88 (+3.45) | qflow 848.15 (loss 13.94%, gain 9.27) | cflow 920.17 (loss 6.64%, gain 84.74)
+   commit 137.41 (13.94%) exec 12.72 (1.29%) total 150.13 | shares 91.53% / 8.47%
+   volume/quality split: sum dsig 1935.49, vol 1496.49 (77.3%), qual 439.01
+
+=== Table V checked points (new SP/EP bare rule) ===
+t= 1 JOA 691.9 SP 641.8 (gap 7.24%) EP 641.4 (gap 7.29%)
+t= 5 JOA 748.2 SP 673.1 (gap 10.04%) EP 668.9 (gap 10.60%)
+t=13 JOA 856.5 SP 749.8 (gap 12.45%) EP 732.1 (gap 14.53%)
+t=25 JOA 999.3 SP 866.7 (gap 13.27%) EP 833.5 (gap 16.59%)
+t=33 JOA 1085.2 SP 943.7 (gap 13.05%) EP 912.0 (gap 15.96%)
+t=41 JOA 1159.3 SP 977.7 (gap 15.67%) EP 949.5 (gap 18.10%)
+t=50 JOA 1170.1 SP 1016.9 (gap 13.09%) EP 951.5 (gap 18.68%)
