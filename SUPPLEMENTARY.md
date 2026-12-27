@@ -111,7 +111,7 @@ Notation: J categories, m servers, K=8 slots, D_k = demand profile [0.75, 0.60, 
 5. **No held-out field trace**; S5 is synthetic i.i.d. cell noise only. No user-response/revenue validation.
 6. **Reproducibility package**: code, instance files and generated CSVs behind S1–S10 are available at https://github.com/KaizheZeng/experiment.
 7. **Tenrec subset and field audit (data provenance)**. The source file `data/cold_data_0.3.csv` holds 2,706,528 interaction rows and 20 columns. Two fields identify the **article** subset of Tenrec (Yuan et al., NeurIPS Datasets and Benchmarks 2021, Section 2): `comment_count` and `read_percentage`, both listed for article records, whereas the video subset has timestamps removed and does not carry `read_percentage`. No video-only field is used and no raw interaction timestamp enters the pipeline. The experiments therefore use a static historical aggregate of the Tenrec article subset, not a video trace. Six indicators enter entropy weighting and TOPSIS in `(2)analysis_广告.py` and `(3)topsis_广告.py`: `click_count`, `like_count`, `comment_count`, `read_time`, plus the derived ratios `like_ratio = like_count/(click_count + ε)` and `comment_ratio = comment_count/(click_count + ε)`. Missing values in `read_percentage` and `read_time` are mean-imputed during cleaning, but `read_percentage` itself is not a scoring feature. Article-side and user-profile fields (`gender`, `age`, `item_score1`, `item_score2`, `item_score3`, `read`, `share`, `like`, `follow`, `favorite`, `click`) are unused. Rows with `category_first = 0` and second-level categories with fewer than 1,000 interactions are dropped, leaving 182 second-level categories. Interactions are split across ten base servers by a weighted random partition (seed 6666, normalized weights), which supplies the ten base-server play ratios; larger fleets m ∈ {10, 20, 40, 60, 80, 100} are built by cloning these base servers with multiplicative noise U[0.85, 1.15]. The eight-slot traffic profile is `d = [0.75, 0.60, 0.50, 0.70, 0.85, 1.00, 0.90, 0.45]` (also used by the traffic-weighted EP variant in S6), with peak amplification θ ∈ [1.0, 2.5] and one or two peak slots per ad. Entropy weighting and TOPSIS normalize the six indicators to Q[i,j] ∈ [0,1], from which the static three-way tensor Q[i,j,k] is constructed before any decision is made and shared by all methods. Contracted volumes L[j] are integers in 1–12: each starts from a `Beta(4, 2)` draw on [1, 10] plus normal noise of standard deviation 0.8, is clipped and rounded, then multiplied by `AD_BUDGET_SCALE = 1.25` and rounded again, and a floor keeps at least three categories at each of 1 and 2 (ΣL = 1611, effective ceiling 1603 as in item 1 above); slot quotas Lk[j,k] use largest-remainder allocation with `LJK_EXPAND = 1.5`, and server-slot capacity is Lak[i,k]. All inputs are simulated or derived from historical aggregates. There is no field trace, no user response, no revenue and no held-out day; S5 is a synthetic cell-wise forecast-noise proxy only.
-8. **10.2 min-cap revision**: every rule quota is capped by Lk[j,k]; the cap binds on 15 (SP), 26 (EP) and 24 (traffic-weighted EP) of 1456 (j,k) entries by one unit. Tables III–V and VIII, S1 and S5 were recomputed from `results_mincap_20261227/`. Table VIII now averages five seeds per layout and reports seed-level paired losses and a t interval; S1(b) reports the slot-resolved cell-lock tier under capped quotas.
+8. **10.2 min-cap revision**: every rule quota is capped by Lk[j,k]; the cap binds on 15 (SP), 26 (EP) and 24 (traffic-weighted EP) of 1456 (j,k) entries by one unit. Tables III–V and VIII, S1 and S5 were recomputed from `results_mincap_20261227/`. Table VIII now averages ten seeds per layout (2222–6666 and 7777–12121) and reports seed-level paired losses and a t interval; S11 lists the ten-seed table and the budget-vector draw robustness, and S1(b) reports the slot-resolved cell-lock tier under capped quotas.
 
 
 ## S8. Same-batch CG/LR timing (m = 100 uniform, t = 25, 3 repeats, single core)
@@ -165,3 +165,39 @@ The assignment polytope is integral (Proposition 1), so the full master LP equal
 | 30 | 1167.56 | 0.22% | 1165.84 | 0.37% |
 
 The two gap columns isolate three loss sources. The bound gap, JOA minus the restricted-master bound, is the finite-pool loss from columns not yet generated. It falls from 49.47% at R = 1 to 3.90% at R = 10 and 0.22% at R = 30. The recovery gap, JOA minus the recovered σ, adds the highest-weight-column selection loss and the greedy-repair loss. It stays at 1.33–1.38% for R = 1–10 and drops to 0.37% at R = 30, so a larger priced pool improves primal recovery as well as the bound. Recovered scores are feasible placements and are the values compared across protocols in S9.
+
+## S11. Ten-seed Table VIII and budget-vector draw robustness
+
+### Ten-seed Table VIII (m = 100, eight layouts, fourteen ramp points, min-cap exact flow)
+
+Seeds 2222, 3333, 4444, 5555, 6666, 7777, 8888, 9999, 11111 and 12121; 80 instances. Per-seed mean paired losses (%):
+
+| Seed | CG | LR | SP | EP |
+|---:|---:|---:|---:|---:|
+| 2222 | 2.31 | 0.72 | 7.48 | 7.34 |
+| 3333 | 2.14 | 0.77 | 7.13 | 7.06 |
+| 4444 | 2.35 | 0.77 | 6.98 | 7.15 |
+| 5555 | 2.14 | 0.78 | 7.18 | 7.28 |
+| 6666 | 2.44 | 0.78 | 7.08 | 7.08 |
+| 7777 | 2.53 | 0.76 | 7.57 | 7.45 |
+| 8888 | 2.49 | 0.78 | 6.97 | 7.11 |
+| 9999 | 2.61 | 0.78 | 7.51 | 7.37 |
+| 11111 | 2.45 | 0.69 | 7.31 | 7.24 |
+| 12121 | 2.36 | 0.74 | 7.29 | 7.25 |
+
+Ten-seed means (CI = mean ± t0.975,9·SD/√10 on seed-level losses): JOA 985.96 / 0.00% / — / 100.0% (80/80); CG 962.49 / 2.38% / ±0.11 / 99.9% (39/80); LR 978.52 / 0.76% / ±0.02 / 100.0% (78/80); SP 914.51 / 7.25% / ±0.16 / 98.7% (0/80); EP 914.69 / 7.23% / ±0.09 / 98.9% (0/80). JOA > LR > CG > max(SP, EP) holds in all 80 instances. Standard deviations of the ten seed-level mean losses are 0.155 (CG), 0.031 (LR), 0.218 (SP) and 0.132 (EP); the smallest per-instance JOA–LR loss is 0.52 points.
+
+### Budget-vector draws (uniform, m = 100, fourteen points, min-cap exact flow)
+
+Five new L vectors use the same generator as `data/L_values.csv` (Beta(4,2) on [1,10], N(0,0.8), clip/round, floor at 1 and 2, ×1.25, round) with seeds 101, 202, 303, 404, 505. Scaled budgets ΣL range 1537–1622 versus the baseline 1611.
+
+| L seed | ΣL | JOA mean σ | CG loss | LR loss | SP loss | EP loss |
+|---:|---:|---:|---:|---:|---:|---:|
+| 101 | 1537 | 962.23 | 2.17% | 0.65% | 6.59% | 6.29% |
+| 202 | 1586 | 970.70 | 2.14% | 0.71% | 6.52% | 6.50% |
+| 303 | 1547 | 964.80 | 2.08% | 0.74% | 6.20% | 6.05% |
+| 404 | 1622 | 978.26 | 2.16% | 0.69% | 6.75% | 6.61% |
+| 505 | 1592 | 972.95 | 2.17% | 0.66% | 6.39% | 6.48% |
+| baseline | 1611 | 985.56 | 2.31% | 0.72% | 6.74% | 6.64% |
+
+Across the five draws the loss ranges are CG 2.08–2.17%, LR 0.65–0.74%, SP 6.20–6.75% and EP 6.05–6.61%; the ordering JOA > LR > CG > max(SP, EP) holds in 5/5 draws, with EP ahead of SP in 4/5 (practice rules statistically tied).

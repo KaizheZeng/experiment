@@ -1,0 +1,5 @@
+2A L-draw sensitivity (five new budget vectors, seeds 101/202/303/404/505; same generator as L_values.csv), uniform m=100, 14 ramp points, min-cap exact-flow protocol.
+Scaled budget sums (x1.25): 1537, 1586, 1547, 1622, 1592 vs baseline 1611.
+Loss range across five draws: CG 2.08-2.17% (mean 2.14, sd 0.04); LR 0.65-0.74% (0.69, 0.04); SP 6.20-6.75% (6.49, 0.20); EP 6.05-6.61% (6.39, 0.22).
+Baseline reference (main uniform): CG 2.31, LR 0.72, SP 6.74, EP 6.64.
+Ordering JOA > LR > CG > max(SP,EP) holds in 5/5 draws; SP vs EP is tied (EP ahead in 4/5).

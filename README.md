@@ -69,9 +69,10 @@ python verify.py --m 100 --family gamma --it 49 --methods jom flow
   uniform `m = 100` instance.
 - The rule's own fill uses the slot-averaged `Qbar[i,j]`; the rest of the day is completed
   by exact flow on the original limits (`Cells + flow` of Table III).
-- Table VIII now averages five seeds (2222–6666) over eight layouts. Its loss is the
-  paired loss to JOA averaged over layouts and seed means; the 95% CI is the five-seed
-  mean ± `t * SD / sqrt(5)` (4 d.f.); seed-level losses are listed in the table note.
+- Table VIII now averages ten seeds (2222–6666 and 7777–12121) over eight layouts. Its loss
+  is the paired loss to JOA averaged over layouts and seed means; the 95% CI is the ten-seed
+  mean ± `t * SD / sqrt(10)` (9 d.f.); per-seed losses are listed in S11. A budget-vector
+  robustness check over five extra L draws (seeds 101–505) is reported in S11.
 - Table VI loss column is the fourteen-point time-averaged gap to JOA (`985.44`). Its CG and
   LR timings are the three-repeat medians at t=25 from S8; the JOA/LP/flow rows come from
   the repeated benchmark.
@@ -122,7 +123,10 @@ src/
   _mincap_s1b_20261227.py           S1(b) cell-lock tier under min-cap
   _mincap_noise_20261227.py         S5 noise sensitivity under min-cap
   _exactflow_mincap_20261227.py     full min-cap exact-flow grid (Table VIII SP/EP, Fig. 4)
-  _tab8_mincap_20261227.py          Table VIII five-seed statistics
+  _tab8_mincap_20261227.py          Table VIII five-seed statistics (first five seeds)
+  _seeds10_mincap_20261227.py       Table VIII additional five seeds (7777–12121)
+  _tab8_10seed_20261227.py          combine five + five seeds into the ten-seed table
+  _ldraw_mincap_20261227.py         budget-vector L draws 101–505 (min-cap chain)
   _fig7_mincap_20261227.py          Fig. 7 score-construction SP/EP under min-cap
   exp_Q_sensitivity_20261207.py     score-construction variants (base/random/reversed/equal/click/read/like)
 results/
@@ -130,6 +134,8 @@ results/
                                     table8_5seed.csv, table8_instances.csv, noise_mincap.csv,
                                     q_sensitivity_mincap.csv, s1b_cells.csv
   exactflow_mincap_20261227/all_configs.csv   full grid behind Fig. 4 and Table VIII
+  seeds10_20261227/                  new_seeds.csv, table8_10seed.csv, table8_instances_10seed.csv
+  ldraw_20261227/                    all_configs.csv, summary_ldraw.csv, summary.txt (2A)
   multiseed/all_configs.csv         five seeds × eight layouts, JOA/CG (JOM, CG rows)
   multiseed_lr3k/all_configs.csv    LR 3000 with paired recovery
   exp_Q_sensitivity/                base sensitivity/cglr data for Fig. 7
@@ -145,7 +151,8 @@ All commands run from `src/`. The scripts set the paper environment variables ab
 |---|---|---|
 | Table III, Table IV, Table V (uniform m=100) | `python _mincap_uniform_chain_20261227.py` | `results/mincap_20261227/uniform_m100_chain.csv`, `summary.txt` |
 | S1(a)–(b) | `python _mincap_uniform_chain_20261227.py`; `python _mincap_s1b_20261227.py` | `uniform_m100_chain.csv`, `s1b_cells.csv` |
-| Table VIII (5-seed means, CI, per-seed losses) | `python _tab8_mincap_20261227.py` | `results/mincap_20261227/table8_5seed.csv`, `table8_instances.csv` |
+| Table VIII (10-seed means, CI, per-seed losses) | `python _seeds10_mincap_20261227.py` (5 new seeds; ~1 h, 8 workers) then `python _tab8_10seed_20261227.py` | `results/seeds10_20261227/table8_10seed.csv`, `table8_instances_10seed.csv` |
+| L-draw robustness (S11) | `python _ldraw_mincap_20261227.py` | `results/ldraw_20261227/all_configs.csv`, `summary_ldraw.csv` |
 | Fig. 4 SP/EP grey curves, Fig. 6 inputs | `python _exactflow_mincap_20261227.py --workers 8` | `results/exactflow_mincap_20261227/all_configs.csv` (1,120 tasks; ~3–4 min) |
 | S5 noise | `python _mincap_noise_20261227.py` | `noise_mincap.csv` |
 | Fig. 7 SP/EP | `python _fig7_mincap_20261227.py` | `q_sensitivity_mincap.csv` |
@@ -162,8 +169,10 @@ all plotted series are in the CSV files above and in `SUPPLEMENTARY.md`.
 Uniform m=100, seed 2222, 14 ramp points, trapezoid mean (`985.5635` JOA):
 - SP: bare 858.35 (12.91%), Quotas+flow 870.90 (11.63%), Cells+flow 919.12 (6.74%)
 - EP: bare 835.43 (15.23%), Quotas+flow 848.15 (13.94%), Cells+flow 920.17 (6.64%)
-- Table VIII five-seed means: JOA 985.59, CG 963.17 (loss 2.28%), LR 978.09 (0.76%),
-  SP 914.95 (7.17%), EP 914.86 (7.18%); further details in `results/mincap_20261227/table8_5seed.csv`.
+- Table VIII ten-seed means: JOA 985.96, CG 962.49 (loss 2.38%), LR 978.52 (0.76%),
+  SP 914.51 (7.25%), EP 914.69 (7.23%); further details in `results/seeds10_20261227/table8_10seed.csv`.
+- Budget-vector draws (S11): across five new L draws the order is unchanged; losses range
+  CG 2.08–2.17%, LR 0.65–0.74%, SP 6.20–6.75%, EP 6.05–6.61%.
 - Fig. 7 SP/EP min-cap range: 6.7–9.1% (SP 6.73–9.11, EP 6.26–8.87).
 
 ---
