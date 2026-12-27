@@ -126,7 +126,7 @@ All runs on the current instance (JOA sigma at t=25 = 999.3136). Median [min–m
 | LR, 300 steps | 5.78 | 5.58–5.95 | 1.37% |
 | LR, 3000 steps | 14.90 | 14.42–16.21 | 0.55% |
 
-These are repeated same-batch timings; Table VI retains its single-run timing set, and the loss column here is the t = 25 point gap, not Table VI's fourteen-point average. Same machine/environment as S4 (Python 3.10.18, PuLP 3.0.2/CBC 2.10.3, OR-Tools 9.15.6755, SciPy 1.15.3). LR raw sigma 967.10 at 3000 steps rises to 993.87 after greedy top-up; its 300-step raw 376.02 rises to 985.63. CG top-up changes nothing at these settings.
+Table VI uses these three-run medians for the CG and LR rows, and its JOA, LP and flow rows are likewise repeated-run medians; its loss column remains the fourteen-point time average, while the loss column here is the t = 25 point gap. Same machine/environment as S4 (Python 3.10.18, PuLP 3.0.2/CBC 2.10.3, OR-Tools 9.15.6755, SciPy 1.15.3). LR raw sigma 967.10 at 3000 steps rises to 993.87 after greedy top-up; its 300-step raw 376.02 rises to 985.63. CG top-up changes nothing at these settings.
 
 ## S9. Table VII protocol losses across all 14 ramp points (m = 100)
 

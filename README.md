@@ -72,8 +72,9 @@ python verify.py --m 100 --family gamma --it 49 --methods jom flow
 - Table VIII now averages five seeds (2222–6666) over eight layouts. Its loss is the
   paired loss to JOA averaged over layouts and seed means; the 95% CI is the five-seed
   mean ± `t * SD / sqrt(5)` (4 d.f.); seed-level losses are listed in the table note.
-- Table VI loss column is the fourteen-point time-averaged gap to JOA (`985.44`); the
-  Table VI timings are the single-run measurements retained from v10.0.
+- Table VI loss column is the fourteen-point time-averaged gap to JOA (`985.44`). Its CG and
+  LR timings are the three-repeat medians at t=25 from S8; the JOA/LP/flow rows come from
+  the repeated benchmark.
 - `SUPPLEMENTARY.md` is the v10.2 supplementary material (S1–S10) corresponding to the
   manuscript.
 
@@ -148,7 +149,7 @@ All commands run from `src/`. The scripts set the paper environment variables ab
 | Fig. 4 SP/EP grey curves, Fig. 6 inputs | `python _exactflow_mincap_20261227.py --workers 8` | `results/exactflow_mincap_20261227/all_configs.csv` (1,120 tasks; ~3–4 min) |
 | S5 noise | `python _mincap_noise_20261227.py` | `noise_mincap.csv` |
 | Fig. 7 SP/EP | `python _fig7_mincap_20261227.py` | `q_sensitivity_mincap.csv` |
-| Table VI timings | see `run_cg_fix_full.py` / `run_lr_rounds.py`; Table VI values are the single-run set | — |
+| Table VI timings | `_exp_timing_cglr_20261219.py` repeated medians (S8); JOA/LP/flow from the repeated timing benchmark | — |
 | Table VII / S9 | `run_cg_tableV.py`, `run_lr_rounds.py` | — |
 | Fig. 5 grid | `run_rho_alpha.py`, `run_ljk_expand.py` | — |
 
