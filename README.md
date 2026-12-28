@@ -153,6 +153,8 @@ results/
   timing_20261228/                  same-batch single-thread timing, 3 repeats (S8)
   realL_20261228/                   half-real budget chain and CG/LR (S13)
   timing_20261228/                  same-batch single-thread timing, 3 repeats (S8)
+  realL_20261228/                   half-real budget chain and CG/LR (S13)
+  timing_20261228/                  same-batch single-thread timing, 3 repeats (S8)
 ```
 
 ---
