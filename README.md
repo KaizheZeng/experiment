@@ -1,11 +1,11 @@
-# Reproducibility package — v10.2 (27 December 2026)
+# Reproducibility package — v10.8 (28 December 2026)
 
-**Group Multi-Role Assignment for Budget Constrained Advertising Delivery: Integrality and the Cost of Divided Planning**
+**Group Multi-Role Assignment for Budget Constrained Advertising Delivery: Advance Slot Commitments and the Cost of Divided Planning**
 
 Kaizhe Zeng, Haibin Zhu, Dongning Liu
 
 This package rebuilds the instance family, the solvers and the numbers reported in
-manuscript v10.2 (27 Dec 2026). It is self-contained: the derived Tenrec aggregates and
+manuscript v10.8 (28 Dec 2026). It is self-contained: the derived Tenrec aggregates and
 the canonical result CSVs are included, so no download is needed. The raw provider file
 `cold_data_0.3.csv` (259 MB) is not redistributed here; `data/` holds the derived server,
 category and indicator tables built from its Tenrec article subset (see `SUPPLEMENTARY.md`,
@@ -61,7 +61,7 @@ python verify.py --m 100 --family gamma --it 49 --methods jom flow
 
 ---
 
-## 3. Protocol of v10.2 (changes from v10.0)
+## 3. Protocol of v10.8 (changes from v10.0)
 
 - Every rule quota vector (SP rate-card, EP even, traffic-weighted EP) is **capped by the
   original slot quota**: `b[j,k] <- min(Lk[j,k], b[j,k])`. The cap binds on 15 (SP),
@@ -100,7 +100,7 @@ Config defaults applied by `verify.py` and all `*_mincap_*` scripts:
 
 ```
 README.md
-SUPPLEMENTARY.md                    v10.2 supplementary material (S1–S10)
+SUPPLEMENTARY.md                    v10.8 supplementary material (S1–S13)
 requirements.txt
 data/
   L_values.csv                      per-category volume L[j] (before AD_BUDGET_SCALE)
@@ -147,11 +147,17 @@ results/
   multiseed/all_configs.csv         five seeds × eight layouts, JOA/CG (JOM, CG rows)
   multiseed_lr3k/all_configs.csv    LR 3000 with paired recovery
   exp_Q_sensitivity/                base sensitivity/cglr data for Fig. 7
+  realL_20261228/                   half-real budget chain and CG/LR (S13)
+  timing_20261228/                  same-batch single-thread timing, 3 repeats (S8)
+  realL_20261228/                   half-real budget chain and CG/LR (S13)
+  timing_20261228/                  same-batch single-thread timing, 3 repeats (S8)
+  realL_20261228/                   half-real budget chain and CG/LR (S13)
+  timing_20261228/                  same-batch single-thread timing, 3 repeats (S8)
 ```
 
 ---
 
-## 5. Rebuilding the v10.2 numbers
+## 5. Rebuilding the v10.8 numbers
 
 All commands run from `src/`. The scripts set the paper environment variables above.
 
@@ -164,7 +170,8 @@ All commands run from `src/`. The scripts set the paper environment variables ab
 | Fig. 4 SP/EP grey curves, Fig. 6 inputs | `python _exactflow_mincap_20261227.py --workers 8` | `results/exactflow_mincap_20261227/all_configs.csv` (1,120 tasks; ~3–4 min) |
 | S5 noise | `python _mincap_noise_20261227.py` | `noise_mincap.csv` |
 | Fig. 7 SP/EP | `python _fig7_mincap_20261227.py` | `q_sensitivity_mincap.csv` |
-| Table VI timings | `_exp_timing_cglr_20261219.py` repeated medians (S8); JOA/LP/flow from the repeated timing benchmark | — |
+| Table VI timings (S8, same day, P-cores pinned, single thread) | `python run_timing_sameday.py`; `python run_timing_cglr_sameday.py` | `results/timing_20261228/` |
+| S13 half-real budget vector | `python run_realL.py`; `python run_realL_cglr.py` (needs `RAW_TENREC_CSV` pointing to the raw Tenrec article sample) | `results/realL_20261228/` |
 | Table VII / S9 | `run_cg_tableV.py`, `run_lr_rounds.py` | — |
 | Fig. 5 grid | `run_rho_alpha.py`, `run_ljk_expand.py` | — |
 
@@ -191,9 +198,33 @@ Uniform m=100, seed 2222, 14 ramp points, trapezoid mean (`985.5635` JOA):
 
 - Every rule is capped by the original slot quota; this is the v10.2 interpretation of
   `AD_Editorial_Assessment_v10.0`, item 3.
-- No held-out field trace is included. S5 uses synthetic cell-wise multiplicative noise.
+- No field delivery trace is included. S5 uses synthetic cell-wise multiplicative noise. S12 is a cross-sectional held-out score split, not a temporal trace, and S13 only re-assigns the same 182 Beta budget values by real category frequency rather than observing real budgets.
 - The raw Tenrec sample `cold_data_0.3.csv` is not bundled; the derived aggregates in
   `data/` reproduce every scripted quantity here. The dataset is the article-domain subset
   (20 fields, including `comment_count`, `read_percentage`, `read_time`, `category_second`);
   see `SUPPLEMENTARY.md` S7 item 7.
-- Cite the manuscript v10.2 and this repository: https://github.com/KaizheZeng/experiment.
+- Cite the manuscript v10.8 and this repository: https://github.com/KaizheZeng/experiment.
+
+---
+
+## 7. Additions in v10.3–v10.8
+
+- **Proposition 2 (exact slot-decomposition criterion).** With `u(j,k) = min(q(j,k), a(j,k))`,
+  independent locally feasible slot plans respect every daily cap if and only if
+  `sum_k u(j,k) <= L(j)` for every category `j`. On the uniform instance, 176 of 182 categories
+  fail this test at theta = 1.5 (largest excess 7) and all 182 pass at theta = 1 under exact
+  integer apportionment. Statistics are in `SUPPLEMENTARY.md` S2.
+- **Table III commitment scopes.** The two single-commitment policies are named `quota-only`
+  (rule category-slot counts, capped by original slot quotas) and `cell-only` (fixed cells).
+  They are not nested. At t = 50, unplaced volume is 168 (SP) and 274 (EP) under combined and
+  quota-only, and 11 and 14 under cell-only.
+- **Table VI same-batch timing (S8).** Three repeats, single thread, pinned to P-cores on an
+  i5-13490F at t = 25: MILP-CBC 6.42 s, MILP-HiGHS 5.61 s, LP-CBC 4.81 s, LP-HiGHS 1.59 s,
+  flow 0.33 s; CG R = 1/5/10 10.45/15.40/31.11 s, LR 300/3000 4.09/10.53 s; CP-SAT 31.7 s
+  (one run, 1 worker). Raw rows are in `results/timing_20261228/`.
+- **S13 half-real budget vector.** The same 182 budget values (sum 1611) are re-assigned by
+  real Tenrec article category frequency (2,702,460 records, frequencies 1020–125559), largest
+  budget to the most frequent category. The order JOA > LR > CG > max(SP, EP) is preserved:
+  cell-only losses both 6.82%, CG 2.16%, LR 0.78%. Raw series are in `results/realL_20261228/`.
+  Set `RAW_TENREC_CSV` to the local raw file when rerunning `run_realL*.py`, since the 259 MB
+  provider file is not redistributed here.

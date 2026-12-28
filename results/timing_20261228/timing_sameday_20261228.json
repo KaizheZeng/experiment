@@ -1,0 +1,146 @@
+{
+ "rows": [
+  {
+   "method": "milp_cbc",
+   "rep": 1,
+   "build_s": 1.6917060000123456,
+   "solve_s": 4.6185234999866225,
+   "total_s": 6.310229499998968,
+   "obj": 999.3135729325612,
+   "status": "Optimal"
+  },
+  {
+   "method": "milp_highs",
+   "rep": 1,
+   "build_s": 0.01856310002040118,
+   "solve_s": 5.548187699983828,
+   "total_s": 5.566750800004229,
+   "obj": 999.3135729325613,
+   "status": "Optimization terminated successfully. (H"
+  },
+  {
+   "method": "lp_cbc",
+   "rep": 1,
+   "build_s": 1.7192866000114009,
+   "solve_s": 2.905438799993135,
+   "total_s": 4.624725400004536,
+   "obj": 999.3135729325612,
+   "status": "Optimal"
+  },
+  {
+   "method": "lp_highs",
+   "rep": 1,
+   "build_s": 0.21138230001088232,
+   "solve_s": 1.344506299996283,
+   "total_s": 1.5558886000071652,
+   "obj": 999.3135729325595,
+   "status": "ok"
+  },
+  {
+   "method": "flow",
+   "rep": 1,
+   "build_s": 0.28794384002685547,
+   "solve_s": 0.033705949783325195,
+   "total_s": 0.32164978981018066,
+   "obj": 999.313572951,
+   "status": "ok"
+  },
+  {
+   "method": "milp_cbc",
+   "rep": 2,
+   "build_s": 1.7314858000027016,
+   "solve_s": 4.68931279995013,
+   "total_s": 6.420798599952832,
+   "obj": 999.3135729325612,
+   "status": "Optimal"
+  },
+  {
+   "method": "milp_highs",
+   "rep": 2,
+   "build_s": 0.01687110000057146,
+   "solve_s": 5.651045900012832,
+   "total_s": 5.667917000013404,
+   "obj": 999.3135729325613,
+   "status": "Optimization terminated successfully. (H"
+  },
+  {
+   "method": "lp_cbc",
+   "rep": 2,
+   "build_s": 1.7855669999844395,
+   "solve_s": 3.023302799963858,
+   "total_s": 4.808869799948297,
+   "obj": 999.3135729325612,
+   "status": "Optimal"
+  },
+  {
+   "method": "lp_highs",
+   "rep": 2,
+   "build_s": 0.20357910002348945,
+   "solve_s": 1.3843866999959573,
+   "total_s": 1.5879658000194468,
+   "obj": 999.3135729325595,
+   "status": "ok"
+  },
+  {
+   "method": "flow",
+   "rep": 2,
+   "build_s": 0.2972128391265869,
+   "solve_s": 0.0364840030670166,
+   "total_s": 0.3336968421936035,
+   "obj": 999.313572951,
+   "status": "ok"
+  },
+  {
+   "method": "milp_cbc",
+   "rep": 3,
+   "build_s": 1.690696300007403,
+   "solve_s": 4.8193296999670565,
+   "total_s": 6.510025999974459,
+   "obj": 999.3135729325612,
+   "status": "Optimal"
+  },
+  {
+   "method": "milp_highs",
+   "rep": 3,
+   "build_s": 0.01738809997914359,
+   "solve_s": 5.59547709999606,
+   "total_s": 5.612865199975204,
+   "obj": 999.3135729325613,
+   "status": "Optimization terminated successfully. (H"
+  },
+  {
+   "method": "lp_cbc",
+   "rep": 3,
+   "build_s": 1.8166071000159718,
+   "solve_s": 3.0954617999959737,
+   "total_s": 4.9120689000119455,
+   "obj": 999.3135729325612,
+   "status": "Optimal"
+  },
+  {
+   "method": "lp_highs",
+   "rep": 3,
+   "build_s": 0.21062990004429594,
+   "solve_s": 1.4096661999938078,
+   "total_s": 1.6202961000381038,
+   "obj": 999.3135729325595,
+   "status": "ok"
+  },
+  {
+   "method": "flow",
+   "rep": 3,
+   "build_s": 0.30660295486450195,
+   "solve_s": 0.03778362274169922,
+   "total_s": 0.34438657760620117,
+   "obj": 999.313572951,
+   "status": "ok"
+  }
+ ],
+ "cpsat": {
+  "status": "OPTIMAL",
+  "build": 2.5865036999457516,
+  "solve": 29.127025599998888,
+  "obj": 999.313572951,
+  "bound": 999.313572951
+ }
+}

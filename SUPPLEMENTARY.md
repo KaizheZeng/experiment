@@ -40,6 +40,8 @@ Interpretation: fixing counts only (leaving server choice and cells to exact flo
 
 Caveat: the code's ordinary θ = 1 rounded quotas (`round(L[j]·w_jk)`, clipped) satisfy Σk Lk[j,k] = L[j] for only **39 of 182** categories (total quota 1507 vs ΣL 1611), so an exact-partition construction (as in Definition 7's largest-remainder reading) is required to test the redundancy claim. This is why Corollary 1(b) states the identity as a premise. In 10.2 Proposition 2 gives the effective-cap condition u(j,k) = min{q(j,k), a(j,k)}, with a(j,k) the number of servers of positive capacity in slot k; exact integer apportionment is the special case q = Lk. Corollary 2 bounds the loss when quotas are tightened.
 
+**Proposition 2 test on the same instance.** For each category j the test is Σk min{q(j,k), a(j,k)} ≤ L(j), with a(j,k) the number of servers with positive capacity in slot k. At θ = 1.5 (the reference Lk) only 6 of 182 categories pass at every ramp point (t = 1..50, largest excess 7), so the daily cap binds across slots for 176 categories. At θ = 1 under an exact integer apportionment (Σk q(j,k) = L(j)) all 182 pass by construction, and the eight independent slot flows recover the joint value (control A above).
+
 ## S3. No-bypass guaranteed-volume admission test across the 14 ramp points (uniform, m = 100)
 
 F = ΣL[j] = 1611; Fmax = max s–t flow without bypass; cut = minimum s–t cut capacity.
@@ -114,19 +116,25 @@ Notation: J categories, m servers, K=8 slots, D_k = demand profile [0.75, 0.60, 
 8. **10.2 min-cap revision**: every rule quota is capped by Lk[j,k]; the cap binds on 15 (SP), 26 (EP) and 24 (traffic-weighted EP) of 1456 (j,k) entries by one unit. Tables III–V and VIII, S1 and S5 were recomputed from `results_mincap_20261227/`. Table VIII now averages ten seeds per layout (2222–6666 and 7777–12121) and reports seed-level paired losses and a t interval; S11 lists the ten-seed table and the budget-vector draw robustness, S12 reports five held-out interaction splits, and S1(b) reports the slot-resolved cell-lock tier under capped quotas.
 
 
-## S8. Same-batch CG/LR timing (m = 100 uniform, t = 25, 3 repeats, single core)
+## S8. Same-batch timing for Table VI (m = 100 uniform, t = 25, 3 repeats, pinned to P-cores)
 
-All runs on the current instance (JOA sigma at t=25 = 999.3136). Median [min–max] seconds over 3 repeats; loss column is the t=25 gap to JOA after greedy top-up (point, not the 14-point average of Table VI).
+All rows were timed on the same day, on one machine (i5-13490F, 6 P-cores + 4 E-cores), single thread, with the process pinned to the P-cores (logical CPUs 0–11). Median [min–max] seconds over 3 repeats on the current instance (JOA sigma at t=25 = 999.3136). The Loss column is the t = 25 point gap to JOA after the stated recovery, while Table VI keeps the fourteen-point time average.
 
 | Method / setting | Time median (s) | Range | Loss at t=25 |
 |---|---:|---:|---:|
-| CG, R = 1 | 14.37 | 14.15–14.40 | 2.43% |
-| CG, R = 5 | 20.60 | 20.13–20.63 | 2.23% |
-| CG, R = 10 | 40.37 | 39.85–40.41 | 1.62% |
-| LR, 300 steps | 5.78 | 5.58–5.95 | 1.37% |
-| LR, 3000 steps | 14.90 | 14.42–16.21 | 0.55% |
+| JOA MILP, CBC (PuLP) | 6.42 | 6.31–6.51 | 0.00% |
+| JOA MILP, HiGHS (SciPy milp) | 5.61 | 5.57–5.67 | 0.00% |
+| JOA LP, CBC | 4.81 | 4.62–4.91 | 0.00% |
+| JOA LP, HiGHS (SciPy linprog) | 1.59 | 1.56–1.62 | 0.00% |
+| JOA Flow, OR-Tools 9.15 SimpleMinCostFlow | 0.33 | 0.32–0.34 | 0.00% |
+| CG, R = 1 | 10.45 | 10.33–10.46 | 2.43% |
+| CG, R = 5 | 15.40 | 15.29–15.55 | 2.23% |
+| CG, R = 10 | 31.11 | 31.08–31.13 | 1.62% |
+| LR, 300 steps | 4.09 | 4.08–4.14 | 1.37% |
+| LR, 3000 steps | 10.53 | 10.42–10.54 | 0.55% |
+| CP-SAT (OR-Tools 9.15, 1 worker, single run) | 31.7 (29.1 solve + 2.6 build) | — | 0.00% |
 
-Table VI uses these three-run medians for the CG and LR rows, and its JOA, LP and flow rows are likewise repeated-run medians; its loss column remains the fourteen-point time average, while the loss column here is the t = 25 point gap. Same machine/environment as S4 (Python 3.10.18, PuLP 3.0.2/CBC 2.10.3, OR-Tools 9.15.6755, SciPy 1.15.3). LR raw sigma 967.10 at 3000 steps rises to 993.87 after greedy top-up; its 300-step raw 376.02 rises to 985.63. CG top-up changes nothing at these settings.
+Notes. (1) Every solver reaches the same optimum 999.3136, so the table compares time only. (2) The same script on the same instance is 1.5–2x slower when it is not pinned to P-cores or when background load is present (for example flow 0.83 s, CBC MILP 11.16 s, LP HiGHS 2.89 s in an earlier batch). Table VI and this table report one same-batch set and are never mixed across batches. The ordering and the relative advantage of the flow form are the same in both batches. (3) HiGHS MILP solves the integer model to optimality in 5.61 s, so replacing CBC by a newer MILP solver does not change the comparison. (4) CP-SAT is a constraint-programming solver, not an MILP solver, and is reported only as an additional general-purpose baseline. (5) Environment: Python 3.10.18, PuLP 3.0.2 / CBC 2.10.3, OR-Tools 9.15.6755, SciPy 1.15.3. LR raw sigma 967.10 at 3000 steps rises to 993.87 after greedy top-up, and its 300-step raw 376.02 rises to 985.63. CG top-up changes nothing at these settings.
 
 ## S9. Table VII protocol losses across all 14 ramp points (m = 100)
 
@@ -217,3 +225,17 @@ Score agreement (Q_train vs Q_test, per server): mean Spearman 0.9934 (per-serve
 | 2030 | 2.49 / 0.68 / 7.46 / 7.43% | 2.32 / 0.69 / 7.05 / 7.02% | 2.49 / 0.64 / 7.29 / 7.23% | 0.65% |
 
 `Train` = losses on the training score tensor; `Fixed-plan test` = plans selected on training scores and scored unchanged on the held-out tensor (loss relative to the training-fitted JOA plan on the same tensor); `Oracle test` = all methods re-optimized on the held-out tensor. Fixed-plan losses stay within 0.54 percentage points of the training losses in every split; the order JOA > LR > CG > max(SP, EP) holds in 5/5 fixed-plan splits and 5/5 oracle splits; JOA's own plan loses 0.50–0.81% of the oracle test score because the score tensor changes. This is a real held-out score-estimation check, not a field trace: revenue, user response and temporal drift remain unobserved.
+
+## S13. Half-real budget vector (real Tenrec category frequencies)
+
+The 182 daily budgets L[j] in the main tables come from the Beta(4,2) draw of Section IV-A. As a robustness check, the same 182 budget values (same multiset, sum 1611) are re-assigned by real interaction frequency. The 182 category_second values are counted in the Tenrec article sample (cold_data_0.3.csv, 2,702,460 records, frequencies from 1,020 to 125,559), and the lowest-frequency category receives the smallest budget while the highest receives the largest. Everything else is unchanged: Q, capacities, quota rules, min-cap protocol, uniform layout, m = 100, 14 ramp points.
+
+| Method | Loss vs JOA (%) |
+|---|---:|
+| JOA (14-point mean 1018.18) | 0.00 |
+| LR, 3000 steps | 0.78 |
+| CG, 5 rounds | 2.16 |
+| SP, combined / quota-only / cell-only | 13.07 / 11.79 / 6.82 |
+| EP, combined / quota-only / cell-only | 15.73 / 14.43 / 6.82 |
+
+The ordering JOA > LR > CG > max(SP, EP) is preserved. At t = 50 the delivered volume is 1602 (JOA), 1439 (SP combined), 1329 (EP combined), 1588 (SP cell-only) and 1587 (EP cell-only), against 1603 for the original budget vector. This checks the assignment of budgets to categories, not the score tensor, which is already built from the same Tenrec interactions.
