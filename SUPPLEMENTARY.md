@@ -35,8 +35,10 @@ Interpretation: fixing counts only (leaving server choice and cells to exact flo
 
 | Control | Joint value | Independent per-slot sum | Difference |
 |---|---:|---:|---:|
-| B: θ = 1.5, pass JOA optimal totals z*[j,k] to 8 independent slot solvers | 999.313573 | 999.313573 | 0.0 |
+| B: Oracle control at θ = 1.5, pass JOA optimal totals z*[j,k] to 8 independent slot solvers | 999.313573 | 999.313573 | 0.0 |
 | A: θ = 1 exact quota partition (largest remainder on the same Ad weights, Σk Lk[j,k] = L[j] exactly), joint vs 8 independent slot solvers | 951.590231 | 951.590231 | 1.1e-13 |
+
+Failing the test does not mean the contract cannot be honored. It means that the daily cap is binding across slots for that category, so independent slot planners need a shared count. A particular score tensor can still admit a feasible slot optimum, and Control B shows that passing the optimal joint counts recovers the joint value.
 
 Caveat: the code's ordinary θ = 1 rounded quotas (`round(L[j]·w_jk)`, clipped) satisfy Σk Lk[j,k] = L[j] for only **39 of 182** categories (total quota 1507 vs ΣL 1611), so an exact-partition construction (as in Definition 7's largest-remainder reading) is required to test the redundancy claim. This is why Corollary 1(b) states the identity as a premise. In 10.2 Proposition 2 states the effective-cap condition directly in terms of Lk[j,k] and the number of servers with Lak[i,k] > 0. Exact integer apportionment is the special case where the slot quotas partition L[j] exactly. Corollary 2 bounds the loss when quotas are tightened.
 

@@ -1,11 +1,11 @@
-# Reproducibility package — v10.13 (29 December 2026)
+# Reproducibility package — v10.14 (29 December 2026)
 
 **Group Multi-Role Assignment Formulation for Budget-Constrained Advertising Delivery: Slot Commitments and Divided Planning**
 
 Kaizhe Zeng, Haibin Zhu, Dongning Liu
 
 This package rebuilds the instance family, the solvers and the numbers reported in
-manuscript v10.13 (29 Dec 2026). It is self-contained: the derived Tenrec aggregates and
+manuscript v10.14 (29 Dec 2026). It is self-contained: the derived Tenrec aggregates and
 the canonical result CSVs are included, so no download is needed. The raw provider file
 `cold_data_0.3.csv` (259 MB) is not redistributed here; `data/` holds the derived server,
 category and indicator tables built from its Tenrec article subset (see `SUPPLEMENTARY.md`,
@@ -61,7 +61,7 @@ python verify.py --m 100 --family gamma --it 49 --methods jom flow
 
 ---
 
-## 3. Protocol of v10.13 (changes from v10.0)
+## 3. Protocol of v10.14 (changes from v10.0)
 
 - Every rule quota vector (SP rate-card, EP even, traffic-weighted EP) is **capped by the
   original slot quota**: `b[j,k] <- min(Lk[j,k], b[j,k])`. The cap binds on 15 (SP),
@@ -80,7 +80,7 @@ python verify.py --m 100 --family gamma --it 49 --methods jom flow
   fits MinMax/entropy/TOPSIS on the training rows only, and scores plans on the held-out
   tensor: mean Q_train/Q_test Spearman 0.993; fixed-plan losses stay within 0.54 points of
   training losses and the architecture order holds 5/5.
-- `SUPPLEMENTARY.md` is the v10.13 supplementary material (S1–S13) corresponding to the
+- `SUPPLEMENTARY.md` is the v10.14 supplementary material (S1–S13) corresponding to the
   manuscript.
 
 Config defaults applied by `verify.py` and all `*_mincap_*` scripts:
@@ -100,7 +100,7 @@ Config defaults applied by `verify.py` and all `*_mincap_*` scripts:
 
 ```
 README.md
-SUPPLEMENTARY.md                    v10.13 supplementary material (S1–S13)
+SUPPLEMENTARY.md                    v10.14 supplementary material (S1–S13)
 requirements.txt
 data/
   L_values.csv                      per-category volume L[j] (before AD_BUDGET_SCALE)
@@ -159,7 +159,7 @@ results/
 
 ---
 
-## 5. Rebuilding the v10.13 numbers
+## 5. Rebuilding the v10.14 numbers
 
 All commands run from `src/`. The scripts set the paper environment variables above.
 
@@ -205,11 +205,11 @@ Uniform m=100, seed 2222, 14 ramp points, trapezoid mean (`985.5635` JOA):
   `data/` reproduce every scripted quantity here. The dataset is the article-domain subset
   (20 fields, including `comment_count`, `read_percentage`, `read_time`, `category_second`);
   see `SUPPLEMENTARY.md` S7 item 7.
-- Cite the manuscript v10.13 and this repository: https://github.com/KaizheZeng/experiment.
+- Cite the manuscript v10.14 and this repository: https://github.com/KaizheZeng/experiment.
 
 ---
 
-## 7. Additions in v10.3–v10.13
+## 7. Additions in v10.3–v10.14
 
 - **Proposition 2 (exact slot-decomposition criterion).** Independent locally feasible slot
   plans respect every daily cap if and only if, for every category `j`, the sum over the eight
