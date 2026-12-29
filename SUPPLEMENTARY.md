@@ -1,4 +1,4 @@
-# Supplementary Material (v10.2, 27 Dec 2026)
+# Supplementary Material (v10.13, 29 Dec 2026)
 
 *Group Multi-Role Assignment for Budget Constrained Advertising Delivery* — supplementary audits for the editorial assessment (AD_Editorial_Assessment_v10.0, 26 Dec 2026) and the 10.2 revision. All commitment and execution figures follow the main manuscript's unified exact-flow protocol with every rule quota capped by the original slot quota (effective cap min{Lk[j,k], rule quota}).
 
@@ -38,9 +38,9 @@ Interpretation: fixing counts only (leaving server choice and cells to exact flo
 | B: θ = 1.5, pass JOA optimal totals z*[j,k] to 8 independent slot solvers | 999.313573 | 999.313573 | 0.0 |
 | A: θ = 1 exact quota partition (largest remainder on the same Ad weights, Σk Lk[j,k] = L[j] exactly), joint vs 8 independent slot solvers | 951.590231 | 951.590231 | 1.1e-13 |
 
-Caveat: the code's ordinary θ = 1 rounded quotas (`round(L[j]·w_jk)`, clipped) satisfy Σk Lk[j,k] = L[j] for only **39 of 182** categories (total quota 1507 vs ΣL 1611), so an exact-partition construction (as in Definition 7's largest-remainder reading) is required to test the redundancy claim. This is why Corollary 1(b) states the identity as a premise. In 10.2 Proposition 2 gives the effective-cap condition u(j,k) = min{q(j,k), a(j,k)}, with a(j,k) the number of servers of positive capacity in slot k; exact integer apportionment is the special case q = Lk. Corollary 2 bounds the loss when quotas are tightened.
+Caveat: the code's ordinary θ = 1 rounded quotas (`round(L[j]·w_jk)`, clipped) satisfy Σk Lk[j,k] = L[j] for only **39 of 182** categories (total quota 1507 vs ΣL 1611), so an exact-partition construction (as in Definition 7's largest-remainder reading) is required to test the redundancy claim. This is why Corollary 1(b) states the identity as a premise. In 10.2 Proposition 2 states the effective-cap condition directly in terms of Lk[j,k] and the number of servers with Lak[i,k] > 0. Exact integer apportionment is the special case where the slot quotas partition L[j] exactly. Corollary 2 bounds the loss when quotas are tightened.
 
-**Proposition 2 test on the same instance.** For each category j the test sums, over the eight slots, the smaller of its slot quota Lk[j,k] and the number of servers with positive capacity Lak[i,k] > 0, and compares that sum against its daily budget L[j]. At θ = 1.5 (the reference Lk) only 6 of 182 categories pass at every ramp point (t = 1..50, largest excess 7), so the daily cap binds across slots for 176 categories. At θ = 1 under an exact integer apportionment (Σk q(j,k) = L(j)) all 182 pass by construction, and the eight independent slot flows recover the joint value (control A above).
+**Proposition 2 test on the same instance.** For each category j the test sums, over the eight slots, the smaller of its slot quota Lk[j,k] and the number of servers with positive capacity Lak[i,k] > 0, and compares that sum against its daily budget L[j]. At θ = 1.5 (the reference Lk) only 6 of 182 categories pass at every ramp point (t = 1..50, largest excess 7), so the daily cap binds across slots for 176 categories. At θ = 1 under an exact integer apportionment (Σk Lk[j,k] = L[j]) all 182 pass by construction, and the eight independent slot flows recover the joint value (control A above).
 
 ## S3. No-bypass guaranteed-volume admission test across the 14 ramp points (uniform, m = 100)
 
